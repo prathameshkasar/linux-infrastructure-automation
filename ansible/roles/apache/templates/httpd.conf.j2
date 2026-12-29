@@ -1,0 +1,29 @@
+
+ServerRoot "/etc/httpd"
+
+Include conf.modules.d/*.conf
+IncludeOptional conf.d/*.conf
+
+Listen 80
+
+ServerName localhost
+
+User apache
+Group apache
+
+DocumentRoot "{{ apache_document_root }}"
+
+<Directory "{{ apache_document_root }}">
+    AllowOverride None
+    Require all granted
+</Directory>
+
+DirectoryIndex index.html
+
+TypesConfig /etc/mime.types
+
+ErrorLog "logs/error_log"
+
+LogLevel warn
+
+CustomLog "logs/access_log" combined

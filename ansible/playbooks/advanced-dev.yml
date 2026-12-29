@@ -1,0 +1,87 @@
+
+---
+- name: Advanced Ansible Automation - DEV
+  hosts: dev
+  become: true
+  gather_facts: true
+  gather_subset:
+    - min
+
+  tasks:
+
+    # 1. RUN ONCE
+    - name: Display project execution information
+      ansible.builtin.debug:
+        msg: "Advanced automation started for {{ inventory_hostname }}"
+      run_once: true
+      tags:
+        - information
+
+    # 2. DELEGATE TO CONTROLLER
+    - name: Execute command on Ubuntu controller
+      ansible.builtin.command: date
+      register: controller_time
+      delegate_to: localhost
+      become: false
+      run_once: true
+      changed_when: false
+      tags:
+        - delegation
+
+    - name: Display controller time
+      ansible.builtin.debug:
+        var: controller_time.stdout
+      run_once: true
+      tags:
+        - delegation
+
+    # 3. ASYNCHRONOUS EXECUTION
+    - name: Start background task on RHEL
+      ansible.builtin.command: sleep 15
+      async: 30
+      poll: 0
+      register: background_job
+      changed_when: false
+      tags:
+        - async
+
+    - name: Wait for background task completion
+      ansible.builtin.async_status:
+        jid: "{{ background_job.ansible_job_id }}"
+      register: background_result
+      until: background_result.finished
+      retries: 20
+      delay: 2
+      changed_when: false
+      tags:
+        - async
+
+    # 4. ERROR HANDLING
+    - name: Demonstrate error handling
+      block:
+
+        - name: Execute deliberately failing command
+          ansible.builtin.command: /bin/false
+          changed_when: false
+
+      rescue:
+
+        - name: Handle expected failure
+          ansible.builtin.debug:
+            msg: "The task failed, but Ansible handled the error."
+
+      always:
+
+        - name: Execute final reporting task
+          ansible.builtin.debug:
+            msg: "Error handling demonstration completed."
+
+      tags:
+        - error-handling
+
+    # 5. FINAL STATUS
+    - name: Display completion message
+      ansible.builtin.debug:
+        msg: "Advanced Ansible automation completed."
+      tags:
+        - always

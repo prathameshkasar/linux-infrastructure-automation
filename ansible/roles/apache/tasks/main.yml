@@ -1,0 +1,31 @@
+
+---
+- name: Install Apache web server
+  ansible.builtin.dnf:
+    name: "{{ apache_package }}"
+    state: present
+
+- name: Deploy Apache configuration
+  ansible.builtin.template:
+    src: httpd.conf.j2
+    dest: /etc/httpd/conf/httpd.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: '/usr/sbin/httpd -t -f %s'
+  notify: Restart Apache
+
+- name: Deploy environment-specific website
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ apache_document_root }}/index.html"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart Apache
+
+- name: Ensure Apache is enabled and running
+  ansible.builtin.service:
+    name: "{{ apache_service }}"
+    state: started
+    enabled: true

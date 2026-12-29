@@ -1,0 +1,8 @@
+region           = "ap-south-1"
+project_name     = "linux-infrastructure-automation"
+environment      = "dev"
+instance_type    = "t3.micro"
+ssh_allowed_cidr = "0.0.0.0/0"
+key_name         = "devops-project-key"
+public_key_path  = "/home/ubuntu/.ssh/devops-project-key.pub"
+root_volume_size = 20

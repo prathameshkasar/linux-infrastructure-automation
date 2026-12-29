@@ -1,0 +1,20 @@
+- name: Create DevOps administration group
+  ansible.builtin.group:
+    name: "{{ admin_group }}"
+    state: present
+
+- name: Create DevOps administration user
+  ansible.builtin.user:
+    name: "{{ admin_user }}"
+    group: "{{ admin_group }}"
+    shell: /bin/bash
+    create_home: true
+    state: present
+
+- name: Create application administration directory
+  ansible.builtin.file:
+    path: /opt/{{ project_name | lower | replace(' ', '-') }}
+    state: directory
+    owner: "{{ admin_user }}"
+    group: "{{ admin_group }}"
+    mode: "0755"

@@ -1,0 +1,17 @@
+---
+project_name: Linux Infrastructure Automation
+environment_name: Testing Environment
+
+admin_user: testadmin
+admin_group: devops
+
+apache_package: httpd
+apache_service: httpd
+apache_document_root: /var/www/html
+
+server_packages:
+  - vim
+  - git
+  - curl
+  - wget
+  - unzip
