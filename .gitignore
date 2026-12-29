@@ -4,12 +4,51 @@
 *.tfstate.*
 *.tfplan
 crash.log
+<<<<<<< HEAD
+=======
+terraform.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform variable files containing secrets
+*.tfvars
+!terraform.tfvars.example
+*.auto.tfvars
+>>>>>>> c0a15d161d66bb77d89515e014310f6d4ddc197d
 
 # SSH keys and credentials
 *.pem
 *.key
+<<<<<<< HEAD
 .env
 .env.*
 
 # Logs
 *.log
+=======
+.aws/
+.ssh/
+
+# Ansible Vault password
+.vault_pass
+vault-password.txt
+
+# Ansible temporary files
+*.retry
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+>>>>>>> c0a15d161d66bb77d89515e014310f6d4ddc197d
